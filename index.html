@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<title>Registro EVA · Estudio TFM</title>
+
+<!-- ===== Metaetiquetas para usarla como app a pantalla completa ===== -->
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Registro EVA">
+<meta name="application-name" content="Registro EVA">
+<meta name="theme-color" content="#0f766e">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAALtklEQVR42u2deVAUVx7H38ww3DrIDSIIyo0cw6FmNat4x8QTlZg9UnuY2t0y2a1Ed7fKrdrd/GWOXc0ebnaT2qqkopTgnS1NidF44sow3IgEFORUQJCbYab3D3RkHfo3Pd09iMz381fT/fr1G+bT7/i990Ch2f0mA2A8lPgVAMgBIAeAHAByAMgBIAeAHAByAMgBIAcAkANADgA5AOQAkANADgA5AOQAkANADgAgB4AcAHIAyAEgB4AcAHIAyAEgB4AcAEAOADkA5ACQA0AOADkA5ACQA0AOADkA5AAAcgDIASAHgBwAcgDIASAHeN5xsvcDPvvej9bNS5I92yt13679+C9jz/zhpXVvfXcZccuvTx75+MpFKQ99d+36nS9mEgl2Hc/717VLdCaLIuZ++cZOq8/iOC5p7x8bHnSi5pCBg4XX6QTbtOmSflMKRVZSKpFg2Gg8UlJkNZ/tqRlCHqdQKASmhBzWqb7XVtTYQCTQhoRG+vmLzn/xnMggjYZIcKayvLO/j87E3dl5fWKywCdmp2YoFArIMUGVx9aUNNGZZ1ureA7q/ms1k3XzkjycXQQ+cba3z8LZEZBDHo6UFA2NjNAti7h30VWtfiWB6jnd7+3Jr660ms9rqfNteu6zbVmmlBwP+vvPVJUTCUJneM8PCxeR89q4eZ4u1Bufq9eNmEx0JiFeMxZFzLXpuRsSU9zUzpBDHg5Zq9uzRXVLrXZmv9BdF1IN2Fpvebq4rEtIhBzykF9dda+3h3wXk51VKpvy9PXwzIyKIRKUNTdVtDQL6WCK+ETb0+azqRrnsMrqA/sL7tTJlduIyZSrL/zF4qV8Cbzc3FfFJpwqLxGeZ1ZyqpNSKbHaWDA7IsLHV9woaaaXV1NXF2oOGfii0ErLss3GMctWLZXeYDTm6XUSu5b9w8NEfOVVbQaaFXmobG0ubW4kEqyMjfdycxeY21xff21IKJHgbHVle1+v1cHOBjK88dtTR4mrr6ZCDhkDHmS31Fml2piYIrgrmiY9vPFKfOJ0Vze+q0WNDZ/dKCAajjm+fuIGWZBj3IFlocFolPKVC4ybdfb3fVVVYTUT+tXP1es4jjtSoptslcfUlKOjr+8sGZKaHxYe5u0jpBdJJ8vV62gLGWNBGs2SyGi+q0aT6WhJEWPsMNlx2ZSU4uqkhhwT0bIoFAoh3VIBbYr1cUp2SrqSP7xxsbamrechY6y8pelmWytfsumubmvj50EOefiqqqKjr0/0GGS0a7JhHtU1qWptKWlqtN6mpJFtSrFuzHHhpAp4PPs4x5mfvWXrLYf1hTtyPqfTGIzGvGLdG995kRiGpM4K092tJwY1M9zdJYY30kLDovwC+K4OjhjGRlxy9brfrXqZL/HSyOjA6ZrWh92oOWRpWSRN0tLtjtFkyhUQ3qA7kmcqK3oGB80/NjzovF5/mwh4ZEtbkgI5nlDS1FjZSkW1Nydr+UKfGje3lTHxxL35t6pG+woELk5Om5O0dBX41Bk6njbBY5YpvoaU7pb6engui4od99LGxBQXJycpM3yMsTVxCUS0rWug33KW/1ipnpjdjfYPSJ0VBjnkCnjojORMOt90K92mdA30n64sZ9ZD5lQX8kRZybDFMLi9r/d8zc1JUnlMcTnaeh6eu0X9rl+KS5jm6vrUyVkzvBeQS7Dyiq2sKmKM+XtOo+dyLdsUs9CMmgXU0lUa5JCtW+qqVq+zWOK1LSWNXnghpE3Zqk0j5nKbu7uu3q4d99KXFaUDhmFiVnlNXALkkIfTleVdA/02Rbq2kG1K9b02YgAscBo2r1jHcRzjmaH9T0XZZGhZptp6DkuGRkaOlBT9eMEixruRJDJY49Xc/WjeKyUkNNo/QGK1kTQzJC4wmGxTdLQ6Wcm82yCWRcUGTJtudayEmoNJXzuoVCi2jPkm6K6oieNyim5I7IrebGstb2kiEpy7dZPY5eCkVG5JSXWImmMCKGyov3W/jYhUZmvT939zjjGmUio3JVORifM11VZjlGqVinjvGWMxAYFde/dL+UTbUzP+evE8ag6ZKg9yeVhsYFBC0EzGWGZkjL/nNClbYxhjq2LjfTw87Ppx4gKDk2aGQA55yNHfMPF0AMeuSqdn4x4ODtBdxYncbLI9dT7kkIeW7u4LNdV0/GC6q9vL5LT40RL94IiBfpCPh8eK6LgJ+ERZyalqG5fRQw6R3dLA6Zr3N2TRO4iEjFO2pKTZ+zszW7gqNh5yyMOpitKxU6C2hsxr2+8TU6bPZAOjvZ/lQHIMGgzHSvX220s32k9MDA6ZsE+0IjrO18MTcrAJmKSlwxuHiqzf+1rahE6pq1WqLHsGPJ7LlWCj/Dz3oJCB5VgK7tTVdbSL2Hl2qbbG6p4zJ6WSjrsX3KlbfcDm8IZu1545vn7Etv1/XP4GNYdMY1pRlYcQC5dHx9IxkuOlxSIeTd81L3hmfFAw5JCtZeHIgIclvUNDJ8tLmbQVgRzHHS8TJUeZXt6/+QE5eGnsenC57lsb3109MYfOHs+kr45NoNsUcWuDy5qbatvvk4NnK/u8IYcNCFk1bms31uoaHCkDpRNklePnOW25fcJujijHybKSvuEhgYnvdHZcE7CigN5UYuK4k2UlogtstbNip4CHI8rRPzx8QnDfMEdAHyXaP4DeiX/tdm2rhOUXpc2NdR3tRILVcQn0FhvIIX/Ag+O4QwJWb1hdmiWlTRHSsjirVFuS5Q94KDS732QAoOYAkANADgA5AOQAkANADgA5AOQAkAMAyAEgB4AcAHIAyAEgB4AcAHIAyAEgBwCQA0AOADkA5ACQAzxz5PzLPj7rRf6/9Y4TXnyXdm3NEZfn+4ez+S7VLP6nuDwjL+3gu3TPKLKc/irect4pqhSX52xt3OSqOUSbQdwr2gziXtFmEPeKNoO4V7QZEu+VXw4pZvDlIMUMvhykmMGXgxQz+HKQ/u3K4odyMphhmY90MyzzkW6GZT7SzbDMR673Xno+6JACyAEgB4AcAHIAyAEgB4AcAHIAyAEgBwCQA0AOADkA5ACQA0w5OYgVoKLzIVaAMrErSYkVoEzsSlJiBSgTu5JUrhWg0vNRyv69ypWDdD8sc5Duh2UO0v2wzEH69yqLYbI1K1L84LtXih9890rxg+9eKX7w3Svl25Wr7sE/4wHokALIASAHgBwAcgDIASAHgBwAcgDIAQCz51/2mQAyo2J+mLEwIzTcx9Ozd2iwuq31WKn+39evGoxGuz7XVa1eODtiaWT00siYhKBghUIxel773rt1He2Tqqgy8tzMrSgVin2btv0gY6HlpYqW5k2fHmjreWi/p+9ZtfadzJWW58eV49kW1RGbld+sWGP+db99LDdwzzvL//an1p6HjLH4oOBDr/9UpbTjZxkwDF+oqf796VNLPvrgev3tyVxUh5MjSKP51ZLlo8f51VWfFlweNBgKG+r3nj3z6A0OCc3WptuvAB9+fXbDJ3/fdyG/uOkux3GTuagOJ0d2SrpapRo9/rrmpvn82OPvpy9AUR1RjoXhc8zHde1P2viGB50jJtOjN3JWmPPjbwVFdSA5ovwDzMed/b3mY47jugb6R4+dVaowbx8U1eHk0Li6mY+HRkbGXhoyPPnRy80dRXXcOAdjTMEUT40bn7ydjOoqXv7l7oSgmZbny1uaFu17b1IVFTWHDXQPDpiPXZz+T2jnMT92DwygqA4nR839NvOxt4fH2HfRy+1RNT5sNNZ3dqCoDtesXK2rXRH9aLl9hI+f+Xy4j685oFR0t36YjEzbqe2wR1FRc9hAjv6GeUoiMyrGfH55dKz5+PMbBSiqI8rR0t395wv5o8fLomJ+snCRq1qdFhr29uP5jqLGhpyiGyiq40687d+cPW5ssbK1eeMn9p3N2vHC4vfWZxEJipvuLvnog8lQVEccypo4bmfeoeOl+tfnv5AeFu7j7tE3PHRzdB684MqkasKfo6JiOyTASjAAOQDkAJADQA4AOQDkAJADQA4AIAeAHEAu/gcsGJ3NaGu1yAAAAABJRU5ErkJggg==">
+<!-- El manifiesto (Android) se genera en JavaScript más abajo para no necesitar archivos extra -->
+
+<style>
+  :root{
+    --bg:#f4f6f8; --card:#ffffff; --text:#0b1220; --muted:#4b5563; --line:#d6dbe1;
+    --brand:#0f766e; --brand-dark:#0b5e58; --brand-soft:#ccfbf1;
+    --ok:#047857; --ok-soft:#d1fae5; --danger:#b91c1c; --danger-soft:#fee2e2; --focus:#2563eb;
+    --radius:16px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0b1220; --card:#121b2b; --text:#f1f5f9; --muted:#a7b0bd; --line:#2a3647;
+      --brand:#2dd4bf; --brand-dark:#14b8a6; --brand-soft:#123a37;
+      --ok:#34d399; --ok-soft:#0f3328; --danger:#f87171; --danger-soft:#3b1818; --focus:#60a5fa;
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;overflow-x:hidden}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:var(--bg);color:var(--text);font-size:17px;line-height:1.45;
+    -webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;
+    padding-bottom:calc(24px + env(safe-area-inset-bottom));
+  }
+  .wrap{max-width:560px;margin:0 auto;padding:0 16px}
+
+  /* Cabecera con contador */
+  header{
+    background:var(--brand);color:#fff;
+    padding:calc(14px + env(safe-area-inset-top)) 0 16px;
+  }
+  @media (prefers-color-scheme: dark){ header{color:#04201d} }
+  .head-row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  header h1{font-size:1.2rem;margin:0;line-height:1.25}
+  header p{margin:4px 0 0;font-size:.9rem;opacity:.9}
+  .counter{
+    flex:0 0 auto;text-align:center;background:rgba(255,255,255,.18);border-radius:14px;padding:6px 12px;min-width:76px;
+  }
+  .counter b{display:block;font-size:1.6rem;line-height:1.1;font-variant-numeric:tabular-nums}
+  .counter span{font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;font-weight:600}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:14px 0}
+  .q-title{font-weight:700;font-size:1.02rem;margin:0 0 4px}
+  .q-title .req{color:var(--danger)}
+  .q-help{color:var(--muted);font-size:.88rem;margin:0 0 10px}
+
+  input[type=date],select,textarea{
+    width:100%;min-height:52px;font:inherit;color:var(--text);background:var(--bg);
+    border:2px solid var(--line);border-radius:12px;padding:10px 12px;outline:none;-webkit-appearance:none;appearance:none;
+  }
+  select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+    background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:36px}
+  textarea{min-height:96px;resize:vertical}
+  input:focus,select:focus,textarea:focus{border-color:var(--focus)}
+
+  /* Escala EVA 0–10: 11 botones grandes en dos filas */
+  .scale{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+  .scale button{
+    min-height:52px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--text);
+    font:inherit;font-size:1.2rem;font-weight:700;cursor:pointer;position:relative;
+  }
+  .scale button::after{content:"";position:absolute;left:8px;right:8px;bottom:5px;height:4px;border-radius:2px;background:var(--c)}
+  .scale button[aria-pressed="true"]{background:var(--c);border-color:var(--c);color:#fff;box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--c)}
+  .scale button[aria-pressed="true"]::after{display:none}
+  .scale button:disabled{opacity:.35}
+  .scale-labels{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);margin-top:8px;gap:8px}
+  .scale-labels span:last-child{text-align:right}
+  .scale-value{margin-top:8px;font-weight:700;min-height:1.3em}
+
+  /* Opción múltiple */
+  .options{display:flex;flex-direction:column;gap:8px}
+  .opt{
+    display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 14px;border:2px solid var(--line);
+    border-radius:12px;background:var(--bg);cursor:pointer;font-weight:500;
+  }
+  .opt input{width:22px;height:22px;accent-color:var(--brand);flex:0 0 auto;margin:0}
+  .opt:has(input:checked){border-color:var(--brand);background:var(--brand-soft)}
+
+  .error{color:var(--danger);font-size:.88rem;font-weight:600;margin-top:8px;display:none}
+  .card.invalid{border-color:var(--danger)}
+  .card.invalid .error{display:block}
+
+  .btn{
+    width:100%;min-height:56px;border:none;border-radius:14px;font:inherit;font-weight:700;font-size:1.05rem;cursor:pointer;
+    background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 16px;
+  }
+  @media (prefers-color-scheme: dark){ .btn{color:#04201d} }
+  .btn:active{transform:translateY(1px);background:var(--brand-dark)}
+  .btn.sec{background:var(--card);color:var(--text);border:2px solid var(--line);min-height:52px;font-size:.98rem}
+  .btn.danger{background:var(--danger-soft);color:var(--danger);border:2px solid transparent;min-height:52px;font-size:.98rem}
+  .stack{display:flex;flex-direction:column;gap:10px}
+
+  .history{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+  .history li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;background:var(--bg);border-radius:10px;font-size:.92rem}
+  .pill{font-weight:700;padding:2px 10px;border-radius:999px;color:#fff;background:var(--c);font-variant-numeric:tabular-nums}
+
+  .send-card{border:2px solid var(--brand)}
+  details.research{margin:26px 0 8px}
+  details.research summary{
+    list-style:none;cursor:pointer;text-align:center;color:var(--muted);font-size:.9rem;padding:14px;min-height:48px;
+  }
+  details.research summary::-webkit-details-marker{display:none}
+  .muted{color:var(--muted)} .small{font-size:.85rem}
+  label.lbl{display:block;font-weight:600;font-size:.9rem;margin:0 0 6px}
+  input[type=text]{width:100%;min-height:52px;font:inherit;color:var(--text);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px 12px;outline:none}
+
+  .toast{
+    position:fixed;left:16px;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));max-width:528px;margin:0 auto;
+    background:var(--ok);color:#fff;border-radius:14px;padding:16px;font-weight:700;text-align:center;
+    transform:translateY(140%);transition:transform .25s ease,visibility .25s;visibility:hidden;z-index:50;box-shadow:0 10px 30px rgba(0,0,0,.25);
+  }
+  .toast.err{background:var(--danger)}
+  .toast.show{transform:translateY(0);visibility:visible}
+  @media (prefers-color-scheme: dark){ .toast{color:#04201d} .toast.err{color:#fff} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap head-row">
+    <div>
+      <h1>Registro diario de dolor matutino (EVA)</h1>
+      <p>Estudio TFM · anótalo al levantarte</p>
+    </div>
+    <div class="counter" aria-live="polite"><b id="contador">0</b><span>registros</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="muted small" style="margin:14px 0 0">Anota, al levantarte, el dolor máximo en la planta del pie durante los primeros 3 pasos, en una escala de 0 a 10. Los campos con <span style="color:var(--danger)">*</span> son obligatorios.</p>
+
+  <form id="form" novalidate autocomplete="off">
+    <!-- P1. Fecha -->
+    <div class="card" id="q-fecha">
+      <p class="q-title">Fecha de hoy <span class="req">*</span></p>
+      <input type="date" id="fecha" required>
+      <div class="error">Indica la fecha.</div>
+    </div>
+
+    <!-- P2. Fase -->
+    <div class="card" id="q-fase">
+      <p class="q-title">Fase actual del estudio <span class="req">*</span></p>
+      <select id="fase" required>
+        <option value="">Elige una opción</option>
+        <option value="A">Fase A (Semanas 1-2: Sin ejercicios)</option>
+        <option value="B">Fase B (Semanas 3-10: Programa de readaptación)</option>
+      </select>
+      <div class="error">Elige la fase del estudio.</div>
+    </div>
+
+    <!-- P3. EVA matutina -->
+    <div class="card" id="q-eva">
+      <p class="q-title">Intensidad máxima de dolor en los primeros 3 pasos al levantarte (0 a 10) <span class="req">*</span></p>
+      <div class="scale" id="scaleEva" role="radiogroup" aria-label="Dolor matutino de 0 a 10"></div>
+      <div class="scale-labels"><span>0 = Sin dolor</span><span>10 = Máximo dolor imaginable</span></div>
+      <div class="scale-value" id="evaTxt"></div>
+      <div class="error">Marca un valor de 0 a 10.</div>
+    </div>
+
+    <!-- P4. Actividad de ayer -->
+    <div class="card" id="q-act">
+      <p class="q-title">¿Corriste o realizaste los ejercicios de readaptación ayer? <span class="req">*</span></p>
+      <div class="options">
+        <label class="opt"><input type="radio" name="actividad" value="correr">Sí, salí a correr</label>
+        <label class="opt"><input type="radio" name="actividad" value="ejercicios">Sí, hice los ejercicios del programa</label>
+        <label class="opt"><input type="radio" name="actividad" value="ambos">Sí, hice ambas cosas (correr + ejercicios)</label>
+        <label class="opt"><input type="radio" name="actividad" value="descanso">No, día de descanso</label>
+      </div>
+      <div class="error">Elige una opción.</div>
+    </div>
+
+    <!-- P5. EVA en carrera -->
+    <div class="card" id="q-carrera">
+      <p class="q-title">Si ayer saliste a correr, ¿cuál fue el dolor máximo durante la carrera? <span class="req">*</span></p>
+      <p class="q-help" id="carreraHelp">Si no corriste, marca 0.</p>
+      <div class="scale" id="scaleCarrera" role="radiogroup" aria-label="Dolor en carrera de 0 a 10"></div>
+      <div class="scale-labels"><span>0 = No corrí / Sin dolor</span><span>10 = Máximo dolor</span></div>
+      <div class="scale-value" id="carreraTxt"></div>
+      <div class="error">Marca un valor de 0 a 10.</div>
+    </div>
+
+    <!-- P6. Comentarios -->
+    <div class="card" id="q-com">
+      <p class="q-title">Incidencias o comentarios relevantes</p>
+      <p class="q-help">Opcional</p>
+      <textarea id="comentarios" placeholder="Tu respuesta"></textarea>
+    </div>
+
+    <button type="submit" class="btn" id="guardar">💾 Guardar registro</button>
+  </form>
+
+  <div class="card">
+    <p class="q-title">Últimos registros</p>
+    <ul class="history" id="historial"></ul>
+  </div>
+
+  <!-- ===================== ENVÍO DE DATOS (visible para el participante) ===================== -->
+  <div class="card send-card" id="envio">
+    <p class="q-title">📤 Enviar mis datos al investigador</p>
+    <p class="q-help">Hazlo solo cuando el investigador te lo pida. Se envían todos tus registros: un resumen fácil de leer, un informe con gráfica y la hoja de datos.</p>
+    <div class="stack">
+      <button class="btn" id="enviarTodo">📤 Enviar mis datos</button>
+      <button class="btn sec" id="enviarWhats">💬 Enviar resumen por WhatsApp</button>
+      <button class="btn sec" id="enviarEmail">✉️ Enviar resumen por email</button>
+      <button class="btn sec" id="copiarResumen">📋 Copiar resumen</button>
+    </div>
+    <p class="small muted" id="ultimoEnvio" style="margin:10px 0 0"></p>
+  </div>
+
+  <!-- ===================== OPCIONES DEL INVESTIGADOR ===================== -->
+  <details class="research" id="research">
+    <summary>⚙︎ Opciones de investigador</summary>
+    <div class="card stack">
+      <div>
+        <label class="lbl" for="idSujeto">Código del participante (columna <code>id_sujeto</code>)</label>
+        <input type="text" id="idSujeto" placeholder="Ej.: P01" maxlength="20" autocapitalize="characters">
+      </div>
+      <div>
+        <label class="lbl" for="invWhats">WhatsApp del investigador (con prefijo, sin «+»: 34600111222)</label>
+        <input type="text" id="invWhats" inputmode="numeric" placeholder="34600111222" maxlength="16">
+      </div>
+      <div>
+        <label class="lbl" for="invEmail">Email del investigador</label>
+        <input type="text" id="invEmail" inputmode="email" placeholder="nombre@ejemplo.com" maxlength="80" autocapitalize="off">
+      </div>
+      <p class="small muted" style="margin:0">Si rellenas estos campos, los botones de envío del participante abrirán directamente tu chat o tu correo.</p>
+      <p class="small muted" style="margin:0" id="resumenDatos"></p>
+      <button class="btn sec" id="compartir">📤 Enviar solo el CSV</button>
+      <button class="btn sec" id="exportInforme">📈 Descargar informe con gráfica (HTML)</button>
+      <button class="btn sec" id="exportCsv">⬇︎ Descargar CSV</button>
+      <button class="btn sec" id="exportJson">🗂️ Descargar copia de seguridad (JSON)</button>
+      <button class="btn sec" id="importJson">♻︎ Restaurar copia (JSON)</button>
+      <input type="file" id="importFile" accept=".json,application/json" hidden>
+      <button class="btn danger" id="borrar">🗑️ Borrar todos los datos</button>
+    </div>
+  </details>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="assertive"></div>
+
+<script>
+"use strict";
+/* =========================================================================
+   CONFIGURACIÓN
+   ========================================================================= */
+const STORAGE_KEY = 'tfm_eva_registros_v1';   // registros
+const CONFIG_KEY  = 'tfm_eva_config_v1';      // código de participante, última fase
+
+// Etiquetas legibles de la pregunta 4 (en el CSV se guarda el código y el texto)
+const ACTIVIDAD_TXT = {
+  correr:     'Sí, salí a correr',
+  ejercicios: 'Sí, hice los ejercicios del programa',
+  ambos:      'Sí, hice ambas cosas (correr + ejercicios)',
+  descanso:   'No, día de descanso'
+};
+const FASE_TXT = { A:'Fase A (Semanas 1-2: Sin ejercicios)', B:'Fase B (Semanas 3-10: Programa de readaptación)' };
+
+/* Columnas del CSV, en orden. Nombres limpios para R / Python / SPSS. */
+const COLUMNAS = [
+  'id_registro',          // nº correlativo
+  'id_sujeto',            // código del participante (Opciones de investigador)
+  'fecha_hora_registro',  // momento exacto en que se pulsó «Guardar» (AAAA-MM-DD HH:MM:SS, hora local)
+  'fecha',                // P1 · fecha a la que se refiere el registro (AAAA-MM-DD)
+  'fase',                 // P2 · A o B
+  'eva_matutina',         // P3 · 0-10
+  'actividad_ayer',       // P4 · correr | ejercicios | ambos | descanso
+  'corrio_ayer',          // derivada de P4 · 1/0
+  'ejercicios_ayer',      // derivada de P4 · 1/0
+  'eva_carrera',          // P5 · 0-10 (0 si no corrió)
+  'comentarios'           // P6 · texto libre
+];
+
+/* =========================================================================
+   ALMACENAMIENTO (localStorage)
+   ========================================================================= */
+function leerRegistros(){
+  try { const d = JSON.parse(localStorage.getItem(STORAGE_KEY)); return Array.isArray(d) ? d : []; }
+  catch(e){ return []; }
+}
+function escribirRegistros(lista){
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(lista)); return true; }
+  catch(e){ return false; }
+}
+function leerConfig(){ try { return JSON.parse(localStorage.getItem(CONFIG_KEY)) || {}; } catch(e){ return {}; } }
+function escribirConfig(c){ try { localStorage.setItem(CONFIG_KEY, JSON.stringify(c)); } catch(e){} }
+
+/* Pide al navegador que no borre los datos automáticamente (si lo admite) */
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(()=>{});
+
+/* =========================================================================
+   UTILIDADES
+   ========================================================================= */
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2,'0');
+const hoyISO = () => { const d = new Date(); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); };
+const timestamp = () => { const d = new Date();
+  return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds()); };
+const fechaBonita = iso => { const [y,m,d] = iso.split('-'); return d+'/'+m+'/'+y; };
+const colorEva = v => `hsl(${Math.round(140 - v*14)} 70% ${v>=5?44:40}%)`;   // verde (0) → rojo (10)
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+let toastT;
+function toast(msg, error){
+  const t = $('toast'); t.textContent = msg; t.classList.toggle('err', !!error); t.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(()=>t.classList.remove('show'), 2600);
+}
+function vibrar(ms){ if (navigator.vibrate) try { navigator.vibrate(ms); } catch(e){} }
+
+/* =========================================================================
+   ESCALAS 0–10
+   ========================================================================= */
+const estado = { eva:null, carrera:null };
+function crearEscala(idContenedor, clave, idTexto){
+  const cont = $(idContenedor);
+  for (let v = 0; v <= 10; v++){
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = v; b.setAttribute('role','radio'); b.setAttribute('aria-pressed','false');
+    b.style.setProperty('--c', colorEva(v));
+    b.addEventListener('click', ()=>{ marcar(clave, v); });
+    cont.appendChild(b);
+  }
+  estado['_'+clave] = { cont, idTexto };
+}
+function marcar(clave, v){
+  estado[clave] = v;
+  const {cont, idTexto} = estado['_'+clave];
+  [...cont.children].forEach((b,i)=>{ b.setAttribute('aria-pressed', String(i===v)); b.setAttribute('aria-checked', String(i===v)); });
+  $(idTexto).textContent = v===null ? '' : 'Valor seleccionado: ' + v + ' / 10';
+  $(clave==='eva' ? 'q-eva' : 'q-carrera').classList.remove('invalid');
+}
+crearEscala('scaleEva','eva','evaTxt');
+crearEscala('scaleCarrera','carrera','carreraTxt');
+
+/* Si ayer NO corrió, la P5 se fija automáticamente en 0 (como indica el formulario) */
+function actualizarCarrera(){
+  const act = (document.querySelector('input[name=actividad]:checked')||{}).value;
+  const corrio = act==='correr' || act==='ambos';
+  const botones = [...$('scaleCarrera').children];
+  if (act && !corrio){
+    marcar('carrera', 0);
+    botones.forEach((b,i)=> b.disabled = i!==0);
+    $('carreraHelp').textContent = 'No corriste ayer: se registra 0 automáticamente.';
+  } else {
+    botones.forEach(b=> b.disabled = false);
+    $('carreraHelp').textContent = corrio ? 'Marca el dolor máximo que sentiste mientras corrías.' : 'Si no corriste, marca 0.';
+    if (corrio && estado.carrera===0 && estado._autoCero) marcar('carrera', null);
+  }
+  estado._autoCero = act && !corrio;
+}
+document.querySelectorAll('input[name=actividad]').forEach(r=> r.addEventListener('change', ()=>{ $('q-act').classList.remove('invalid'); actualizarCarrera(); }));
+$('fecha').addEventListener('change', ()=> $('q-fecha').classList.remove('invalid'));
+$('fase').addEventListener('change', ()=> $('q-fase').classList.remove('invalid'));
+
+/* =========================================================================
+   FORMULARIO: validar, guardar y limpiar
+   ========================================================================= */
+function limpiarFormulario(){
+  $('fecha').value = hoyISO();
+  const cfg = leerConfig();
+  $('fase').value = cfg.ultimaFase || '';          // recuerda la última fase usada
+  document.querySelectorAll('input[name=actividad]').forEach(r=> r.checked = false);
+  marcar('eva', null); marcar('carrera', null);
+  [...$('scaleCarrera').children].forEach(b=> b.disabled = false);
+  $('carreraHelp').textContent = 'Si no corriste, marca 0.';
+  $('comentarios').value = '';
+  document.querySelectorAll('.card.invalid').forEach(c=>c.classList.remove('invalid'));
+}
+
+$('form').addEventListener('submit', e=>{
+  e.preventDefault();
+  const act = (document.querySelector('input[name=actividad]:checked')||{}).value || '';
+  const faltan = [];
+  if (!$('fecha').value) faltan.push('q-fecha');
+  if (!$('fase').value) faltan.push('q-fase');
+  if (estado.eva===null) faltan.push('q-eva');
+  if (!act) faltan.push('q-act');
+  if (estado.carrera===null) faltan.push('q-carrera');
+  document.querySelectorAll('.card').forEach(c=>c.classList.remove('invalid'));
+  if (faltan.length){
+    faltan.forEach(id=>$(id).classList.add('invalid'));
+    $(faltan[0]).scrollIntoView({behavior:'smooth', block:'center'});
+    toast('Faltan respuestas obligatorias', true); vibrar([60,40,60]);
+    return;
+  }
+
+  const lista = leerRegistros();
+  if (lista.some(r=>r.fecha===$('fecha').value) &&
+      !confirm('Ya hay un registro con fecha ' + fechaBonita($('fecha').value) + '. ¿Quieres guardar otro igualmente?')) return;
+
+  const cfg = leerConfig();
+  const registro = {
+    id_registro: lista.reduce((m,r)=>Math.max(m, Number(r.id_registro)||0), 0) + 1,
+    id_sujeto: cfg.idSujeto || '',
+    fecha_hora_registro: timestamp(),
+    fecha: $('fecha').value,
+    fase: $('fase').value,
+    eva_matutina: estado.eva,
+    actividad_ayer: act,
+    corrio_ayer: (act==='correr' || act==='ambos') ? 1 : 0,
+    ejercicios_ayer: (act==='ejercicios' || act==='ambos') ? 1 : 0,
+    eva_carrera: estado.carrera,
+    comentarios: $('comentarios').value.trim()
+  };
+  lista.push(registro);
+  if (!escribirRegistros(lista)){ toast('No se ha podido guardar. Revisa el espacio del teléfono.', true); return; }
+
+  cfg.ultimaFase = registro.fase; escribirConfig(cfg);
+  limpiarFormulario(); pintar();
+  window.scrollTo({top:0, behavior:'smooth'});
+  toast('✔︎ Registro guardado correctamente'); vibrar(40);
+});
+
+/* =========================================================================
+   CONTADOR E HISTORIAL
+   ========================================================================= */
+function pintar(){
+  const lista = leerRegistros();
+  $('contador').textContent = lista.length;
+  const ult = lista.slice().sort((a,b)=> (b.fecha+b.fecha_hora_registro).localeCompare(a.fecha+a.fecha_hora_registro)).slice(0,5);
+  $('historial').innerHTML = ult.length ? ult.map(r=>
+    `<li><span>${fechaBonita(r.fecha)} · Fase ${esc(r.fase)}</span>
+         <span class="pill" style="--c:${colorEva(r.eva_matutina)}">EVA ${r.eva_matutina}</span></li>`).join('')
+    : '<li class="muted">Todavía no hay registros.</li>';
+  const fechas = lista.map(r=>r.fecha).sort();
+  $('resumenDatos').textContent = lista.length
+    ? `${lista.length} registro(s) guardado(s) · del ${fechaBonita(fechas[0])} al ${fechaBonita(fechas[fechas.length-1])}.`
+    : 'No hay registros guardados.';
+}
+
+/* =========================================================================
+   EXPORTACIÓN (CSV, compartir, JSON) Y BORRADO
+   ========================================================================= */
+/* CSV: UTF-8 con BOM, separador «;», una fila por registro, ordenado por fecha. */
+function generarCSV(){
+  const lista = leerRegistros().slice().sort((a,b)=> (a.fecha+a.fecha_hora_registro).localeCompare(b.fecha+b.fecha_hora_registro));
+  const celda = v => {
+    const s = v===null || v===undefined ? '' : String(v).replace(/\r?\n/g,' ');
+    return /[";]/.test(s) ? '"' + s.replace(/"/g,'""') + '"' : s;
+  };
+  const idActual = leerConfig().idSujeto || '';
+  const filas = [COLUMNAS.join(';')];
+  // Si el código de participante se fijó después de empezar, se aplica también a los registros anteriores
+  lista.forEach(r=> filas.push(COLUMNAS.map(c=>celda(c==='id_sujeto' ? (r.id_sujeto || idActual) : r[c])).join(';')));
+  return '﻿' + filas.join('\r\n') + '\r\n';
+}
+function nombreArchivo(ext){
+  const id = (leerConfig().idSujeto || 'sujeto').replace(/[^A-Za-z0-9_-]/g,'');
+  return `tfm_eva_${id}_${hoyISO()}.${ext}`;
+}
+function descargar(contenido, nombre, tipo){
+  const blob = new Blob([contenido], {type: tipo});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = nombre;
+  document.body.appendChild(a); a.click();
+  setTimeout(()=>{ URL.revokeObjectURL(url); a.remove(); }, 1000);
+}
+function hayDatos(){ if (!leerRegistros().length){ toast('No hay registros que exportar', true); return false; } return true; }
+
+$('exportCsv').onclick = ()=>{ if (hayDatos()) descargar(generarCSV(), nombreArchivo('csv'), 'text/csv;charset=utf-8'); };
+
+/* Compartir el archivo CSV con la hoja nativa del móvil (WhatsApp, Telegram, Email…) */
+$('compartir').onclick = async ()=>{
+  if (!hayDatos()) return;
+  const csv = generarCSV(), nombre = nombreArchivo('csv');
+  const archivo = new File([csv], nombre, {type:'text/csv'});
+  try {
+    if (navigator.canShare && navigator.canShare({files:[archivo]})){
+      await navigator.share({files:[archivo], title:'Datos EVA · TFM', text:'Registro diario de dolor (EVA) – ' + nombre});
+      return;
+    }
+    if (navigator.share){                     // sin soporte de archivos: se comparte como texto
+      await navigator.share({title:'Datos EVA · TFM', text: csv.replace('﻿','')});
+      return;
+    }
+  } catch(err){
+    if (err && err.name === 'AbortError') return;      // el usuario cerró la hoja de compartir
+  }
+  descargar(csv, nombre, 'text/csv;charset=utf-8');      // último recurso: descarga
+  toast('Este móvil no permite compartir: se ha descargado el CSV');
+};
+
+/* =========================================================================
+   ENVÍO FÁCIL AL INVESTIGADOR
+   Genera tres cosas a partir de los registros:
+     1) generarResumenTexto()  → mensaje legible (WhatsApp / email)
+     2) generarInforme()       → archivo HTML con resumen por fase, gráfica y tabla
+     3) generarCSV()           → datos en bruto para R / Python / SPSS / Excel
+   ========================================================================= */
+const ACT_CORTO = { correr:'Corrió', ejercicios:'Ejercicios', ambos:'Corrió + ejercicios', descanso:'Descanso' };
+const num = (v, d=1) => (Math.round(v*Math.pow(10,d))/Math.pow(10,d)).toFixed(d).replace('.', ',');
+
+function ordenados(){ return leerRegistros().slice().sort((a,b)=> (a.fecha+a.fecha_hora_registro).localeCompare(b.fecha+b.fecha_hora_registro)); }
+function estadisticas(valores){
+  if (!valores.length) return null;
+  const n = valores.length, media = valores.reduce((s,v)=>s+v,0)/n;
+  const de = n>1 ? Math.sqrt(valores.reduce((s,v)=>s+(v-media)**2,0)/(n-1)) : 0;
+  const o = valores.slice().sort((a,b)=>a-b);
+  const mediana = n%2 ? o[(n-1)/2] : (o[n/2-1]+o[n/2])/2;
+  return { n, media, de, mediana, min:o[0], max:o[n-1] };
+}
+function resumenFases(lista){
+  const res = {};
+  ['A','B'].forEach(f=>{
+    const rs = lista.filter(r=>r.fase===f);
+    res[f] = {
+      dias: rs.length,
+      eva: estadisticas(rs.map(r=>Number(r.eva_matutina))),
+      carrera: estadisticas(rs.filter(r=>Number(r.corrio_ayer)===1).map(r=>Number(r.eva_carrera))),
+      diasCorrio: rs.filter(r=>Number(r.corrio_ayer)===1).length,
+      diasEjercicio: rs.filter(r=>Number(r.ejercicios_ayer)===1).length
+    };
+  });
+  return res;
+}
+function idParticipante(){ return leerConfig().idSujeto || 'Participante'; }
+
+/* 1) Mensaje de texto legible */
+function generarResumenTexto(conDetalle = true){
+  const lista = ordenados(); if (!lista.length) return '';
+  const F = resumenFases(lista);
+  const L = [];
+  L.push('📊 REGISTRO DE DOLOR MATUTINO (EVA) – ' + idParticipante());
+  L.push('Enviado: ' + timestamp());
+  L.push(`Registros: ${lista.length} (del ${fechaBonita(lista[0].fecha)} al ${fechaBonita(lista[lista.length-1].fecha)})`);
+  L.push('');
+  L.push('RESUMEN POR FASE (escala 0-10)');
+  ['A','B'].forEach(f=>{
+    const x = F[f]; if (!x.dias) return;
+    let t = `• Fase ${f}: ${x.dias} día(s) · dolor al levantarse medio ${num(x.eva.media)} (mín ${x.eva.min} – máx ${x.eva.max})`;
+    t += x.carrera ? ` · dolor en carrera medio ${num(x.carrera.media)} (${x.diasCorrio} día(s) con carrera)` : ' · sin días de carrera';
+    if (f==='B') t += ` · ${x.diasEjercicio} día(s) con ejercicios`;
+    L.push(t);
+  });
+  if (F.A.eva && F.B.eva){
+    const d = F.B.eva.media - F.A.eva.media;
+    L.push(`• Cambio medio de la Fase A a la B: ${d>0?'+':''}${num(d)} puntos (${d<0?'menos dolor':d>0?'más dolor':'sin cambio'})`);
+  }
+  const ult = lista[lista.length-1];
+  L.push(`• Último registro (${fechaBonita(ult.fecha)}): dolor al levantarse ${ult.eva_matutina}/10`);
+  if (conDetalle){
+    L.push('');
+    L.push('DETALLE DIARIO (fecha · fase · dolor mañana · ayer · dolor carrera)');
+    lista.forEach(r=>{
+      let t = `${fechaBonita(r.fecha).slice(0,5)} · ${r.fase} · ${r.eva_matutina} · ${ACT_CORTO[r.actividad_ayer]||r.actividad_ayer} · ${r.eva_carrera}`;
+      if (r.comentarios) t += ' · 💬 ' + r.comentarios.replace(/\s+/g,' ');
+      L.push(t);
+    });
+  }
+  return L.join('\n');
+}
+
+/* 2) Informe HTML autocontenido con gráfica SVG (se abre en cualquier navegador) */
+function generarInforme(){
+  const lista = ordenados(), F = resumenFases(lista);
+  const e = v => String(v==null?'':v).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  // --- Gráfica: eje X = días desde el primer registro, eje Y = 0-10 ---
+  const W=760, H=320, ml=44, mr=16, mt=20, mb=46, pw=W-ml-mr, ph=H-mt-mb;
+  const dia = iso => Math.round((new Date(iso+'T12:00:00') - new Date(lista[0].fecha+'T12:00:00'))/864e5);
+  const ultimoDia = Math.max(1, dia(lista[lista.length-1].fecha));
+  const X = d => ml + (d/ultimoDia)*pw, Y = v => mt + ph - (v/10)*ph;
+  let g = '';
+  // Fondo de la Fase A
+  const diasA = lista.filter(r=>r.fase==='A').map(r=>dia(r.fecha));
+  if (diasA.length){
+    const x1 = X(Math.min(...diasA)), x2 = X(Math.max(...diasA)+0.5 > ultimoDia ? ultimoDia : Math.max(...diasA)+0.5);
+    g += `<rect x="${x1}" y="${mt}" width="${Math.max(2,x2-x1)}" height="${ph}" fill="#e2e8f0"/>`;
+    g += `<text x="${(x1+x2)/2}" y="${mt+14}" text-anchor="middle" font-size="12" fill="#475569">Fase A</text>`;
+    const diasB = lista.filter(r=>r.fase==='B').map(r=>dia(r.fecha));
+    if (diasB.length){
+      const xb = X(Math.min(...diasB));
+      g += `<line x1="${xb}" x2="${xb}" y1="${mt}" y2="${mt+ph}" stroke="#334155" stroke-dasharray="5 4"/>`;
+      g += `<text x="${(xb+ml+pw)/2}" y="${mt+14}" text-anchor="middle" font-size="12" fill="#475569">Fase B</text>`;
+    }
+  }
+  // Rejilla y eje Y
+  for (let v=0; v<=10; v+=2){
+    g += `<line x1="${ml}" x2="${ml+pw}" y1="${Y(v)}" y2="${Y(v)}" stroke="#cbd5e1" stroke-width="${v===0?1.5:0.6}"/>`;
+    g += `<text x="${ml-8}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="#475569">${v}</text>`;
+  }
+  // Media de cada fase (línea horizontal)
+  ['A','B'].forEach(f=>{
+    const ds = lista.filter(r=>r.fase===f).map(r=>dia(r.fecha)); if (!ds.length) return;
+    const m = F[f].eva.media;
+    g += `<line x1="${X(Math.min(...ds))}" x2="${X(Math.max(...ds))}" y1="${Y(m)}" y2="${Y(m)}" stroke="#0f766e" stroke-width="2" stroke-dasharray="2 3" opacity=".8"/>`;
+  });
+  // Serie: dolor matutino (línea + puntos) y dolor en carrera (rombos)
+  const pts = lista.map(r=>`${X(dia(r.fecha)).toFixed(1)},${Y(Number(r.eva_matutina)).toFixed(1)}`).join(' ');
+  g += `<polyline points="${pts}" fill="none" stroke="#dc2626" stroke-width="2.2"/>`;
+  lista.forEach(r=>{ g += `<circle cx="${X(dia(r.fecha))}" cy="${Y(Number(r.eva_matutina))}" r="3.6" fill="#dc2626"/>`; });
+  lista.filter(r=>Number(r.corrio_ayer)===1).forEach(r=>{
+    const cx = X(dia(r.fecha)), cy = Y(Number(r.eva_carrera));
+    g += `<path d="M${cx} ${cy-5} L${cx+5} ${cy} L${cx} ${cy+5} L${cx-5} ${cy} Z" fill="#2563eb"/>`;
+  });
+  // Eje X: algunas fechas
+  const pasos = Math.min(8, lista.length);
+  for (let i=0; i<pasos; i++){
+    const r = lista[Math.round(i*(lista.length-1)/Math.max(1,pasos-1))];
+    g += `<text x="${X(dia(r.fecha))}" y="${mt+ph+18}" text-anchor="middle" font-size="11" fill="#475569">${fechaBonita(r.fecha).slice(0,5)}</text>`;
+  }
+  g += `<text x="${ml+pw/2}" y="${H-6}" text-anchor="middle" font-size="11" fill="#475569">Fecha</text>`;
+  const svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Evolución del dolor" xmlns="http://www.w3.org/2000/svg" font-family="Arial,sans-serif">${g}</svg>`;
+
+  const filaFase = f => { const x = F[f]; if (!x.dias) return '';
+    return `<tr><td><b>Fase ${f}</b></td><td>${x.dias}</td><td>${num(x.eva.media)} ± ${num(x.eva.de)}</td><td>${num(x.eva.mediana)}</td><td>${x.eva.min} – ${x.eva.max}</td>
+      <td>${x.diasCorrio}</td><td>${x.carrera ? num(x.carrera.media)+' ± '+num(x.carrera.de) : '—'}</td><td>${x.diasEjercicio}</td></tr>`; };
+  const cambio = (F.A.eva && F.B.eva) ? F.B.eva.media - F.A.eva.media : null;
+  const filas = lista.map(r=>`<tr><td>${fechaBonita(r.fecha)}</td><td>${e(r.fase)}</td><td style="text-align:center"><b>${r.eva_matutina}</b></td>
+      <td>${e(ACT_CORTO[r.actividad_ayer]||r.actividad_ayer)}</td><td style="text-align:center">${r.eva_carrera}</td><td>${e(r.comentarios)}</td><td class="m">${e(r.fecha_hora_registro)}</td></tr>`).join('');
+
+  return `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Informe EVA – ${e(idParticipante())}</title>
+<style>body{font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#0f172a;max-width:860px;margin:0 auto;padding:20px;line-height:1.45}
+h1{font-size:1.4rem;margin:0 0 4px}h2{font-size:1.1rem;margin:26px 0 8px;color:#0f766e}.m{color:#64748b;font-size:.85rem}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}.kpi{border:1px solid #cbd5e1;border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.5rem}table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#f1f5f9}.tw{overflow-x:auto}.ley{display:flex;gap:16px;flex-wrap:wrap;font-size:.85rem;color:#334155;margin-top:6px}
+.ley span::before{content:"";display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;border-radius:2px;background:var(--c)}
+@media print{body{padding:0}}</style></head><body>
+<h1>Informe de dolor matutino (EVA)</h1>
+<div class="m">Participante: <b>${e(idParticipante())}</b> · Generado: ${e(timestamp())} · ${lista.length} registro(s), del ${fechaBonita(lista[0].fecha)} al ${fechaBonita(lista[lista.length-1].fecha)}</div>
+<div class="kpis">
+ ${F.A.eva ? `<div class="kpi">Dolor medio Fase A<b>${num(F.A.eva.media)}</b><span class="m">${F.A.dias} día(s)</span></div>` : ''}
+ ${F.B.eva ? `<div class="kpi">Dolor medio Fase B<b>${num(F.B.eva.media)}</b><span class="m">${F.B.dias} día(s)</span></div>` : ''}
+ ${cambio!==null ? `<div class="kpi">Cambio A → B<b>${cambio>0?'+':''}${num(cambio)}</b><span class="m">${cambio<0?'menos dolor':cambio>0?'más dolor':'sin cambio'}</span></div>` : ''}
+ <div class="kpi">Último registro<b>${lista[lista.length-1].eva_matutina}/10</b><span class="m">${fechaBonita(lista[lista.length-1].fecha)}</span></div>
+</div>
+<h2>Evolución del dolor (0-10)</h2>${svg}
+<div class="ley"><span style="--c:#dc2626">Dolor al levantarse (primeros 3 pasos)</span><span style="--c:#2563eb">Dolor durante la carrera del día anterior</span><span style="--c:#0f766e">Media de cada fase (línea discontinua)</span><span style="--c:#e2e8f0">Fase A (línea base)</span></div>
+<h2>Resumen por fase</h2><div class="tw"><table><tr><th>Fase</th><th>Días</th><th>EVA mañana (media ± DE)</th><th>Mediana</th><th>Mín – máx</th><th>Días con carrera</th><th>EVA carrera (media ± DE)</th><th>Días con ejercicios</th></tr>${filaFase('A')}${filaFase('B')}</table></div>
+<h2>Registro diario</h2><div class="tw"><table><tr><th>Fecha</th><th>Fase</th><th>EVA mañana</th><th>Actividad ayer</th><th>EVA carrera</th><th>Comentarios</th><th>Guardado</th></tr>${filas}</table></div>
+<p class="m">EVA = Escala Visual Analógica (0 = sin dolor, 10 = máximo dolor imaginable). DE = desviación típica. Los datos completos están en el archivo CSV adjunto.</p>
+</body></html>`;
+}
+
+/* Envío: comparte CSV + informe + resumen con la hoja nativa del móvil */
+function registrarEnvio(){ const c = leerConfig(); c.ultimoEnvio = timestamp(); escribirConfig(c); pintarEnvio(); }
+function pintarEnvio(){ const c = leerConfig(); $('ultimoEnvio').textContent = c.ultimoEnvio ? 'Último envío: ' + c.ultimoEnvio : ''; }
+async function copiarTexto(t){
+  try { await navigator.clipboard.writeText(t); return true; }
+  catch(e){ const a=document.createElement('textarea'); a.value=t; a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    let ok=false; try{ ok=document.execCommand('copy'); }catch(_){} a.remove(); return ok; }
+}
+
+$('enviarTodo').onclick = async ()=>{
+  if (!hayDatos()) return;
+  const texto = generarResumenTexto(true);
+  const csv  = new File([generarCSV()], nombreArchivo('csv'), {type:'text/csv'});
+  const html = new File([generarInforme()], nombreArchivo('html').replace('tfm_eva_','informe_eva_'), {type:'text/html'});
+  const intentos = [ {files:[csv, html], text:texto}, {files:[csv], text:texto}, {text:texto} ];
+  for (const datos of intentos){
+    try {
+      if (datos.files ? (navigator.canShare && navigator.canShare({files:datos.files})) : !!navigator.share){
+        await navigator.share({ title:'Datos EVA · ' + idParticipante(), ...datos });
+        registrarEnvio(); toast('✔︎ Datos enviados'); return;
+      }
+    } catch(err){
+      if (err && err.name === 'AbortError') return;     // el participante cerró la hoja de compartir
+    }
+  }
+  // Sin hoja de compartir (p. ej. ordenador): se descargan los archivos y se copia el resumen
+  descargar(generarCSV(), nombreArchivo('csv'), 'text/csv;charset=utf-8');
+  descargar(generarInforme(), nombreArchivo('html').replace('tfm_eva_','informe_eva_'), 'text/html;charset=utf-8');
+  await copiarTexto(texto); registrarEnvio();
+  toast('Archivos descargados y resumen copiado. Envíalos al investigador.');
+};
+
+$('enviarWhats').onclick = ()=>{
+  if (!hayDatos()) return;
+  const tel = (leerConfig().invWhats || '').replace(/\D/g,'');
+  window.open('https://wa.me/' + tel + '?text=' + encodeURIComponent(generarResumenTexto(true)), '_blank');
+  registrarEnvio();
+};
+$('enviarEmail').onclick = ()=>{
+  if (!hayDatos()) return;
+  const mail = leerConfig().invEmail || '';
+  let cuerpo = generarResumenTexto(true);
+  if (cuerpo.length > 1800) cuerpo = generarResumenTexto(false) + '\n\n(El detalle diario completo está en el CSV: usa «Enviar mis datos» para adjuntarlo.)';
+  location.href = 'mailto:' + encodeURIComponent(mail) + '?subject=' + encodeURIComponent('Datos EVA – ' + idParticipante()) + '&body=' + encodeURIComponent(cuerpo);
+  registrarEnvio();
+};
+$('copiarResumen').onclick = async ()=>{
+  if (!hayDatos()) return;
+  toast(await copiarTexto(generarResumenTexto(true)) ? '✔︎ Resumen copiado. Pégalo en WhatsApp o en un email.' : 'No se ha podido copiar', false);
+};
+$('exportInforme').onclick = ()=>{ if (hayDatos()) descargar(generarInforme(), nombreArchivo('html').replace('tfm_eva_','informe_eva_'), 'text/html;charset=utf-8'); };
+
+$('exportJson').onclick = ()=>{
+  if (!hayDatos()) return;
+  const copia = { app:'tfm_eva', version:1, exportado:timestamp(), config:leerConfig(), registros:leerRegistros() };
+  descargar(JSON.stringify(copia, null, 2), nombreArchivo('json'), 'application/json');
+};
+
+$('importJson').onclick = ()=> $('importFile').click();
+$('importFile').onchange = async e=>{
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  try {
+    const data = JSON.parse(await f.text());
+    const nuevos = Array.isArray(data) ? data : data.registros;
+    if (!Array.isArray(nuevos)) throw 0;
+    const lista = leerRegistros();
+    const clave = r => r.fecha_hora_registro + '|' + r.fecha;
+    const existentes = new Set(lista.map(clave));
+    let n = 0, maxId = lista.reduce((m,r)=>Math.max(m, Number(r.id_registro)||0), 0);
+    nuevos.forEach(r=>{ if (r && r.fecha && !existentes.has(clave(r))){ lista.push({...r, id_registro: ++maxId}); n++; } });
+    escribirRegistros(lista); pintar();
+    toast(`Restaurados ${n} registro(s)`);
+  } catch(err){ toast('El archivo no es una copia válida', true); }
+};
+
+/* Borrado con doble confirmación */
+$('borrar').onclick = ()=>{
+  const n = leerRegistros().length;
+  if (!n){ toast('No hay datos que borrar', true); return; }
+  if (!confirm(`Vas a borrar ${n} registro(s) de este teléfono. Te recomendamos enviar o descargar antes el CSV. ¿Continuar?`)) return;
+  const txt = prompt('Para confirmar, escribe BORRAR en mayúsculas:');
+  if (txt !== 'BORRAR'){ toast('Borrado cancelado'); return; }
+  localStorage.removeItem(STORAGE_KEY);
+  pintar(); toast('Se han borrado todos los registros');
+};
+
+['invWhats','invEmail'].forEach(id=> $(id).addEventListener('input', ()=>{
+  const cfg = leerConfig(); cfg[id] = $(id).value.trim(); escribirConfig(cfg);
+}));
+$('idSujeto').addEventListener('input', ()=>{
+  const cfg = leerConfig(); cfg.idSujeto = $('idSujeto').value.trim(); escribirConfig(cfg);
+});
+
+/* =========================================================================
+   APP INSTALABLE: manifiesto generado al vuelo + service worker opcional
+   ========================================================================= */
+(function manifiesto(){
+  const icono = document.querySelector('link[rel="apple-touch-icon"]').href;
+  const m = {
+    name:'Registro EVA · Estudio TFM', short_name:'Registro EVA', lang:'es',
+    start_url: location.href.split('#')[0], scope: location.href.replace(/[^/]*$/,''),
+    display:'standalone', orientation:'portrait', background_color:'#f4f6f8', theme_color:'#0f766e',
+    icons:[{src:icono, sizes:'180x180', type:'image/png', purpose:'any maskable'}]
+  };
+  const link = document.createElement('link'); link.rel = 'manifest';
+  link.href = URL.createObjectURL(new Blob([JSON.stringify(m)], {type:'application/manifest+json'}));
+  document.head.appendChild(link);
+})();
+/* Si junto a index.html subes el archivo opcional sw.js, la app se abrirá también
+   sin conexión tras cerrarla. Si no existe, no pasa nada. */
+if ('serviceWorker' in navigator && location.protocol === 'https:'){
+  navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+
+/* =========================================================================
+   ARRANQUE
+   ========================================================================= */
+$('idSujeto').value = leerConfig().idSujeto || '';
+$('invWhats').value = leerConfig().invWhats || '';
+$('invEmail').value = leerConfig().invEmail || '';
+pintarEnvio();
+limpiarFormulario();
+pintar();
+</script>
+</body>
+</html>
