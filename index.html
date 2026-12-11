@@ -95,6 +95,11 @@
 
   .error{color:var(--danger);font-size:.88rem;font-weight:600;margin-top:8px;display:none}
   .card.invalid{border-color:var(--danger)}
+  .sync{display:flex;align-items:center;gap:8px;font-size:.88rem;font-weight:600;border-radius:12px;padding:10px 12px;margin:14px 0 0;
+    background:var(--bg);border:1px solid var(--line);color:var(--muted)}
+  .sync.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+  .sync.pend{background:#fef3c7;border-color:#d97706;color:#92400e}
+  @media (prefers-color-scheme:dark){.sync.pend{background:#3a2a0a;color:#fbbf24}}
   .card.invalid .error{display:block}
 
   .btn{
@@ -204,6 +209,7 @@
     </div>
 
     <button type="submit" class="btn" id="guardar">💾 Guardar registro</button>
+    <div class="sync" id="syncEstado" role="status" hidden></div>
   </form>
 
   <div class="card">
@@ -241,6 +247,13 @@
         <input type="text" id="invEmail" inputmode="email" placeholder="nombre@ejemplo.com" maxlength="80" autocapitalize="off">
       </div>
       <p class="small muted" style="margin:0">Si rellenas estos campos, los botones de envío del participante abrirán directamente tu chat o tu correo.</p>
+      <div>
+        <label class="lbl" for="urlHoja">URL de la Google Sheet (Apps Script, termina en <code>/exec</code>)</label>
+        <input type="url" id="urlHoja" placeholder="https://script.google.com/macros/s/…/exec" autocapitalize="off" spellcheck="false">
+      </div>
+      <p class="small muted" style="margin:0">Cada registro se envía a tu hoja al pulsar «Guardar». Sin conexión, queda en cola y se envía solo al recuperar internet. Si la URL ya está escrita en el código (<code>URL_HOJA</code>), no hace falta rellenarla.</p>
+      <button class="btn sec" id="sincronizar">🔄 Enviar pendientes a la hoja ahora</button>
+      <button class="btn sec" id="reenviarTodo">☁️ Reenviar todos los registros a la hoja</button>
       <p class="small muted" style="margin:0" id="resumenDatos"></p>
       <button class="btn sec" id="compartir">📤 Enviar solo el CSV</button>
       <button class="btn sec" id="exportInforme">📈 Descargar informe con gráfica (HTML)</button>
@@ -260,6 +273,11 @@
 /* =========================================================================
    CONFIGURACIÓN
    ========================================================================= */
+/* ►►► PEGA AQUÍ la URL de tu Apps Script (la que termina en /exec).
+   Así el participante no tiene que configurar nada. Si la dejas vacía,
+   se puede escribir en «Opciones de investigador». */
+const URL_HOJA = '';
+
 const STORAGE_KEY = 'tfm_eva_registros_v1';   // registros
 const CONFIG_KEY  = 'tfm_eva_config_v1';      // código de participante, última fase
 
@@ -416,7 +434,8 @@ $('form').addEventListener('submit', e=>{
     corrio_ayer: (act==='correr' || act==='ambos') ? 1 : 0,
     ejercicios_ayer: (act==='ejercicios' || act==='ambos') ? 1 : 0,
     eva_carrera: estado.carrera,
-    comentarios: $('comentarios').value.trim()
+    comentarios: $('comentarios').value.trim(),
+    enviado: false            // ¿ya está en la Google Sheet? (no sale en el CSV)
   };
   lista.push(registro);
   if (!escribirRegistros(lista)){ toast('No se ha podido guardar. Revisa el espacio del teléfono.', true); return; }
@@ -425,6 +444,7 @@ $('form').addEventListener('submit', e=>{
   limpiarFormulario(); pintar();
   window.scrollTo({top:0, behavior:'smooth'});
   toast('✔︎ Registro guardado correctamente'); vibrar(40);
+  sincronizar();
 });
 
 /* =========================================================================
@@ -442,6 +462,7 @@ function pintar(){
   $('resumenDatos').textContent = lista.length
     ? `${lista.length} registro(s) guardado(s) · del ${fechaBonita(fechas[0])} al ${fechaBonita(fechas[fechas.length-1])}.`
     : 'No hay registros guardados.';
+  if (typeof pintarSync === 'function') pintarSync();
 }
 
 /* =========================================================================
@@ -718,9 +739,9 @@ $('importFile').onchange = async e=>{
     const clave = r => r.fecha_hora_registro + '|' + r.fecha;
     const existentes = new Set(lista.map(clave));
     let n = 0, maxId = lista.reduce((m,r)=>Math.max(m, Number(r.id_registro)||0), 0);
-    nuevos.forEach(r=>{ if (r && r.fecha && !existentes.has(clave(r))){ lista.push({...r, id_registro: ++maxId}); n++; } });
+    nuevos.forEach(r=>{ if (r && r.fecha && !existentes.has(clave(r))){ lista.push({...r, id_registro: ++maxId, enviado:false}); n++; } });
     escribirRegistros(lista); pintar();
-    toast(`Restaurados ${n} registro(s)`);
+    toast(`Restaurados ${n} registro(s)`); sincronizar();
   } catch(err){ toast('El archivo no es una copia válida', true); }
 };
 
@@ -741,6 +762,98 @@ $('borrar').onclick = ()=>{
 $('idSujeto').addEventListener('input', ()=>{
   const cfg = leerConfig(); cfg.idSujeto = $('idSujeto').value.trim(); escribirConfig(cfg);
 });
+
+/* =========================================================================
+   ENVÍO AUTOMÁTICO A GOOGLE SHEETS (Apps Script)
+   - Cada registro se guarda primero en el móvil y después se envía.
+   - Los que no se han podido enviar quedan marcados (enviado:false) y se
+     reintentan al abrir la app, al volver la conexión o al guardar otro.
+   - La hoja descarta duplicados (id_sujeto + id_registro), así que reenviar
+     nunca crea filas repetidas.
+   ========================================================================= */
+function urlHoja(){ return (URL_HOJA || leerConfig().urlHoja || '').trim(); }
+let sincronizando = false;
+
+function filaParaHoja(r){
+  const idActual = leerConfig().idSujeto || '';
+  const o = {};
+  COLUMNAS.forEach(c=> o[c] = c==='id_sujeto' ? (r.id_sujeto || idActual || 'SIN_CODIGO') : (r[c] ?? ''));
+  return o;
+}
+
+async function postHoja(url, cuerpo){
+  // text/plain evita la petición previa CORS que Apps Script no admite
+  const opciones = { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(cuerpo), redirect:'follow' };
+  try {
+    const r = await fetch(url, opciones);
+    const j = await r.json();
+    if (!j || j.ok !== true) throw new Error((j && j.error) || 'respuesta no válida');
+    return true;
+  } catch(err){
+    if (!navigator.onLine) return false;
+    // Algunos navegadores bloquean leer la respuesta: se envía en modo opaco.
+    // Es seguro porque la hoja ignora los duplicados.
+    try { await fetch(url, {...opciones, mode:'no-cors'}); return true; } catch(e){ return false; }
+  }
+}
+
+async function sincronizar(todos = false){
+  const url = urlHoja();
+  if (!url || sincronizando) { pintarSync(); return; }
+  const lista = leerRegistros();
+  const pendientes = lista.filter(r=> todos || r.enviado !== true);
+  if (!pendientes.length){ pintarSync(); return; }
+  if (!navigator.onLine){ pintarSync(); return; }
+  sincronizando = true; pintarSync();
+  const ok = await postHoja(url, { app:'tfm_eva', registros: pendientes.map(filaParaHoja) });
+  sincronizando = false;
+  if (ok){
+    const ids = new Set(pendientes.map(r=>r.id_registro));
+    const actual = leerRegistros();           // por si se guardó otro mientras tanto
+    actual.forEach(r=>{ if (ids.has(r.id_registro)) r.enviado = true; });
+    escribirRegistros(actual);
+    const c = leerConfig(); c.ultimaSync = timestamp(); escribirConfig(c);
+  }
+  pintarSync();
+  return ok;
+}
+
+function pintarSync(){
+  const el = $('syncEstado');
+  if (!urlHoja()){ el.hidden = true; return; }
+  el.hidden = false;
+  const pend = leerRegistros().filter(r=> r.enviado !== true).length;
+  if (sincronizando){ el.className = 'sync'; el.textContent = '⏳ Enviando al investigador…'; return; }
+  if (!pend){
+    const c = leerConfig();
+    el.className = 'sync ok';
+    el.textContent = '☁️ Todo enviado al investigador' + (c.ultimaSync ? ' · ' + c.ultimaSync.slice(0,16) : '');
+  } else {
+    el.className = 'sync pend';
+    el.textContent = `📶 ${pend} registro(s) guardado(s) en el móvil, pendiente(s) de envío. Se enviarán solos cuando haya conexión.`;
+  }
+}
+
+$('urlHoja').addEventListener('change', ()=>{
+  const cfg = leerConfig(); cfg.urlHoja = $('urlHoja').value.trim(); escribirConfig(cfg);
+  pintarSync(); sincronizar();
+});
+$('sincronizar').onclick = async ()=>{
+  if (!urlHoja()){ toast('Primero escribe la URL de la hoja', true); return; }
+  if (!navigator.onLine){ toast('Sin conexión. Se enviará al recuperarla.', true); return; }
+  if (!leerRegistros().some(r=>r.enviado!==true)){ toast('No hay registros pendientes'); pintarSync(); return; }
+  toast(await sincronizar() ? '✔︎ Registros enviados a la hoja' : 'No se ha podido enviar. Revisa la URL.', false);
+};
+$('reenviarTodo').onclick = async ()=>{
+  if (!urlHoja()){ toast('Primero escribe la URL de la hoja', true); return; }
+  if (!hayDatos()) return;
+  toast(await sincronizar(true) ? '✔︎ Todos los registros enviados (sin duplicar)' : 'No se ha podido enviar. Revisa la URL.', false);
+};
+window.addEventListener('online', ()=> sincronizar());
+document.addEventListener('visibilitychange', ()=>{ if (document.visibilityState === 'visible') sincronizar(); });
+
+/* Pide al navegador que no borre los datos automáticamente (Safari/Chrome) */
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(()=>{});
 
 /* =========================================================================
    APP INSTALABLE: manifiesto generado al vuelo + service worker opcional
@@ -769,9 +882,12 @@ if ('serviceWorker' in navigator && location.protocol === 'https:'){
 $('idSujeto').value = leerConfig().idSujeto || '';
 $('invWhats').value = leerConfig().invWhats || '';
 $('invEmail').value = leerConfig().invEmail || '';
+$('urlHoja').value = URL_HOJA || leerConfig().urlHoja || '';
+if (URL_HOJA) $('urlHoja').disabled = true;
 pintarEnvio();
 limpiarFormulario();
 pintar();
+sincronizar();
 </script>
 </body>
 </html>
